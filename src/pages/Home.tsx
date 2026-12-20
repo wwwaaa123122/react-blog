@@ -55,7 +55,7 @@ function PostListItem({ post }: { post: typeof publishedPosts[0] }) {
   // 首页 8 张封面从 ~800KB 降到 ~64KB。
   // 容器固定 16:9：封面源图以 16:9 为主（少数 2:1 / 1:1），此前的 6:5 会把
   // 横版文字封面裁掉近四成（"tunnelbroker warp" 只剩半截）。
-  const cover = responsiveImageSrc(post.image, [112, 128], "112px, (min-width: 640px) 128px");
+  const cover = responsiveImageSrc(post.image, [112, 128], "(min-width: 640px) 128px, 112px");
 
   return (
     <div className="cv-auto group/row transition-colors duration-150 hover:bg-muted/40">
@@ -106,9 +106,10 @@ function PostListItem({ post }: { post: typeof publishedPosts[0] }) {
 
 /** 侧栏分组：与文章页目录共用「小标签 + 细分隔线」的堆叠规则。 */
 function AsideSection({ label, children }: { label: string; children: ReactNode }) {
+  const headingId = `aside-${label}`;
   return (
-    <section className="py-5 first:pt-0 last:pb-0">
-      <SectionLabel className="mb-3">{label}</SectionLabel>
+    <section aria-labelledby={headingId} className="py-5 first:pt-0 last:pb-0">
+      <SectionLabel as="h2" id={headingId} className="mb-3">{label}</SectionLabel>
       {children}
     </section>
   );
@@ -217,7 +218,9 @@ export default function Home() {
             </div>
           </div>
 
-          <dl className="hidden shrink-0 items-start gap-8 pt-1 sm:flex">
+          {/* 统计从 md 起才显示：sm 区间（640–768px，窄平板 / 横屏）放不下三项，
+              强行塞进同一行会让头像简介与统计反复换行 */}
+          <dl className="hidden shrink-0 items-start gap-8 pt-1 md:flex">
             <HeroStat label="文章" value={publishedPosts.length} />
             <HeroStat label="总字数" value={stats.words.toLocaleString("zh-CN")} />
             <HeroStat label="标签" value={allTags.length} />
@@ -276,14 +279,18 @@ export default function Home() {
           >
             最新文章
           </SectionHeading>
-          <ItemGroup ref={listRef}>
+          {/* 直接子项是动画 wrapper，而不是 Item 本身：
+              Item 自带的 last:border-b-0 会让每一行都命中（各自都是 wrapper 的最后一个子元素），
+              所以分隔线改由这里的 divide-y 统一绘制 */}
+          <ItemGroup ref={listRef} size="flush" divided>
             {posts.map((post, i) => (
               <div
                 key={post.slug}
+                role="listitem"
                 className={isClient ? "rise-item" : undefined}
                 style={
                   isClient
-                    ? { transitionDelay: `${Math.min(i * 50, 250)}ms` }
+                    ? { transitionDelay: `${Math.min(i * 40, 160)}ms` }
                     : undefined
                 }
               >

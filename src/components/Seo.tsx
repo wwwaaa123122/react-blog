@@ -40,7 +40,7 @@ export default function Seo({
     document.title = fullTitle;
 
     const setMeta = (attr: "name" | "property", key: string, content: string) => {
-      let el = document.querySelector(
+      let el = document.querySelector<HTMLMetaElement>(
         `meta[${attr}="${key}"]`
       );
       if (!el) {
@@ -50,10 +50,17 @@ export default function Seo({
       }
       el.setAttribute("content", content);
     };
+    const appendMeta = (attr: "name" | "property", key: string, content: string) => {
+      const el = document.createElement("meta");
+      el.setAttribute(attr, key);
+      el.setAttribute("content", content);
+      document.head.appendChild(el);
+    };
 
     const desc = description || siteConfig.description;
     setMeta("name", "description", desc);
     setMeta("name", "keywords", (keywords || siteConfig.keywords).join(", "));
+    setMeta("name", "author", siteConfig.author);
 
     // canonical
     let canonical = document.querySelector('link[rel="canonical"]');
@@ -143,7 +150,7 @@ export default function Seo({
       setMeta("property", "article:modified_time", articleModified || articlePublished);
     }
     if (articleSection) setMeta("property", "article:section", articleSection);
-    articleTags?.forEach((t) => setMeta("property", "article:tag", t));
+    articleTags?.forEach((t) => appendMeta("property", "article:tag", t));
 
     // ---- hreflang：单语站点也显式声明，搜索引擎据此判定语言版本 ----
     const setLangLink = (hreflang: string, url: string) => {

@@ -54,9 +54,8 @@ export default function Components() {
         }
         title="全组件预览"
         description={`本站界面全部由 shadcn/ui 组件库搭建，每个格子只演示一个组件。共 ${demoCells.length} 个预览单元。`}
-        className="mb-0"
       />
-      <div className="mt-4 mb-8 flex flex-wrap items-center gap-2">
+      <div className="mb-8 flex flex-wrap items-center gap-2">
         <TooltipProvider>
           <Tooltip>
             <TooltipTrigger asChild>

@@ -24,9 +24,11 @@ for (const file of ["src/components/Layout.tsx", "src/components/Navbar.tsx", "s
 // ---------- 2) 文章正文居中 + 上限 ----------
 // max-w-180 = 180×4 = 720px（Tailwind v4 主题 token，等价于旧 max-w-[720px]）
 const postDetail = read("src/pages/PostDetail.tsx");
+// 正文列（面包屑 + 文章）在无目录时 max-w-180（720px）且水平居中（mx-auto），
+// 不再被贴在外层容器左沿
 ok(
-  /<article\b[^>]*className="[^"]*min-w-0 flex-1 max-w-180[^"]*mx-auto[^"]*"/.test(postDetail),
-  "PostDetail: 文章列 max-w-180（720px）且水平居中（PC 端不被侧栏挤窄）"
+  /className=\{cn\(\s*"mx-auto w-full min-w-0 max-w-180 lg:mx-0"/.test(postDetail),
+  "PostDetail: 正文列 max-w-180（720px）且水平居中（面包屑与正文同列对齐）"
 );
 
 // ---------- 3) 文字排版：中英文可读性与代码块 ----------
@@ -117,6 +119,36 @@ ok(sitemap.includes('xmlns:image=') && (sitemap.match(/<image:image>/g) || []).l
 ok(sitemap.includes("image:width") && sitemap.includes("image:title"), "sitemap.xml: 图片含宽高与标题");
 // 整份 XML 必须能被解析（此前 image;height 笔误导致非法标签名逃过检查）
 ok(!/[<]image;/.test(sitemap), "sitemap.xml: 无非法标签（分号冒号笔误）");
+
+// sitemap 里列出的每个站内地址都必须有对应的静态文件（GitHub Pages 以目录 index.html 提供 200）。
+// 此前 /components/ 在 sitemap 里却没有预渲染，直接访问会落到 404。
+{
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const siteUrl = JSON.parse(read("src/data/site.json")).site_url.replace(/\/$/, "");
+  const missing = locs
+    .filter((l) => l.startsWith(siteUrl))
+    .map((l) => l.slice(siteUrl.length))
+    .filter((p) => {
+      const file = p === "/" ? "index.html" : p.replace(/\/$/, "") + "/index.html";
+      return !existsSync(join(root, "dist", file));
+    });
+  ok(missing.length === 0, `sitemap.xml: 每个 <loc> 都有预渲染页面${missing.length ? "，缺少 " + missing.join(", ") : ""}`);
+}
+// lastmod 只能来自真实内容变更：文章页取发布/更新时间，首页与列表取最新文章变更；
+// 没有可追溯来源的页面省略，而不是写构建当天
+{
+  const { loadPosts } = await import("./lib/frontmatter.mjs");
+  const postDates = new Set(
+    loadPosts(join(root, "src/posts")).map((p) => (p.updated || p.published || "").slice(0, 10))
+  );
+  const lastmods = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>\s*(?:<lastmod>([^<]+)<\/lastmod>)?/g)];
+  const about = lastmods.find((m) => m[1].endsWith("/about/"));
+  ok(about && !about[2], "sitemap.xml: 关于页没有可追溯的更新时间，省略 lastmod（不写构建当天）");
+  ok(
+    lastmods.filter((m) => m[2]).every((m) => postDates.has(m[2].slice(0, 10))),
+    "sitemap.xml: lastmod 全部来自文章发布/更新日期，而非构建日期"
+  );
+}
 
 // ---------- 8) 渲染性能：屏外区块跳过布局 ----------
 // 长列表页（归档/文章/友链/首页）的重复区块应启用 content-visibility，

@@ -32,20 +32,32 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = window.requestAnimationFrame(() => {
+        raf = 0;
+        const next = window.scrollY > 20;
+        setScrolled((current) => (current === next ? current : next));
+      });
+    };
     // 刷新后浏览器可能恢复到页面中部：先同步一次，避免导航栏错误地保持透明
-    onScroll();
+    setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
   }, []);
 
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 transition-all duration-200",
-        scrolled
-          ? "bg-background/80 backdrop-blur-lg border-b border-border"
-          : "bg-background/50"
+        "sticky top-0 z-50 border-b transition-colors duration-200",
+        // 两种状态都保持同样透明度的底色：此前未滚动时只有 50% 底色，
+        // 首屏高对比内容（封面、大标题）会从导航文字后面透出来
+        "bg-background/80 backdrop-blur-lg",
+        scrolled ? "border-border" : "border-transparent"
       )}
     >
       <div className="mx-auto flex h-14 w-full max-w-230 md:max-w-250 lg:max-w-280 items-center justify-between px-5">

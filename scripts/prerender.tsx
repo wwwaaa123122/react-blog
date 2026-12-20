@@ -320,6 +320,13 @@ writePage("/about/", {
   description: "认识一下这个博客的主人",
   ogImage: profileData.avatar,
 });
+// 组件预览页在 sitemap 中：必须同样预渲染出目录 index.html，
+// 否则 sitemap 宣称的地址在静态托管下直接访问会落到 404。
+writePage("/components/", {
+  title: "全组件预览",
+  description:
+    "以 shadcn/ui 组件库搭建的界面组件预览：按钮、表单、数据展示、浮层与反馈等全部组件一次看全。",
+});
 // 每篇文章：/posts/<slug>/ （GitHub Pages 静态目录形态，sitemap/canonical 与之对应）
 for (const post of publishedPosts) {
   writePage(`/posts/${post.slug}/`, {

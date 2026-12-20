@@ -12,7 +12,7 @@ export default function PostCard({ post }: { post: Post }) {
   const cover = responsiveImageSrc(
     post.image,
     [360, 484, 352],
-    "360px, (min-width: 768px) 484px, (min-width: 1024px) 352px"
+    "(min-width: 1024px) 352px, (min-width: 768px) 484px, calc(100vw - 40px)"
   );
 
   return (

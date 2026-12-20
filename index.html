@@ -30,8 +30,8 @@
     <link rel="icon" type="image/png" sizes="96x96" href="%BASE_URL%favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%apple-touch-icon.png" />
     <meta name="color-scheme" content="light dark" />
-    <!-- 评论与统计的早期连接（giscus 脚本为 CORS 模式，umami 为非 CORS） -->
-    <link rel="preconnect" href="https://giscus.app" crossorigin />
+    <!-- 统计脚本空闲后加载的早期连接（非 CORS）。评论 giscus 只在滚到文章末尾时才加载，
+         预连接由 Giscus 组件在需要时自己注入，避免每个页面都白开一条连接 -->
     <link rel="preconnect" href="https://umami.xc-lr.cn" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <!-- 添加到主屏幕（PWA）时的名称与全屏状态栏样式 -->

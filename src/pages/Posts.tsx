@@ -18,6 +18,7 @@ import {
 import {
   Pagination,
   PaginationContent,
+  PaginationEllipsis,
   PaginationItem,
 } from "@/components/ui/pagination";
 import { Separator } from "@/components/ui/separator";
@@ -25,6 +26,19 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { prefersReducedMotion } from "@/lib/motion";
 
 const PAGE_SIZE = 9;
+
+/** 分页窗口：第一页、最后一页、当前页及前后各一页，连续段之间用 "…" 表示被折叠的页码。 */
+function paginationItems(current: number, total: number): Array<number | "…"> {
+  const wanted = new Set<number>([1, total, current - 1, current, current + 1]);
+  const pages: number[] = [];
+  for (let n = 1; n <= total; n++) if (wanted.has(n)) pages.push(n);
+  const items: Array<number | "…"> = [];
+  pages.forEach((n, i) => {
+    if (i > 0 && n - pages[i - 1] > 1) items.push("…");
+    items.push(n);
+  });
+  return items;
+}
 
 // 筛选选项来自静态文章数据：只在模块加载时算一次，不随输入/翻页重算
 const tags = getAllTags();
@@ -88,13 +102,15 @@ function FilterChip({
   removeLabel: string;
 }) {
   return (
-    <span className="inline-flex h-5 items-center gap-1 bg-secondary px-2 text-xs font-medium text-foreground">
-      {label}
+    <span className="inline-flex h-5 max-w-full items-center gap-1 bg-secondary pl-2 text-xs font-medium text-foreground">
+      {/* 关键词可能是一长串无空格字符：截断显示，避免撑破窄屏 */}
+      <span className="min-w-0 truncate">{label}</span>
+      {/* 热区比 12px 图标大一圈，触屏上才点得到 */}
       <button
         type="button"
         onClick={onRemove}
         aria-label={removeLabel}
-        className="cursor-pointer text-muted-foreground transition-colors hover:text-primary"
+        className="-my-2 flex h-9 w-6 shrink-0 cursor-pointer items-center justify-center self-center text-muted-foreground transition-colors hover:text-primary"
       >
         <X className="size-3" />
       </button>
@@ -132,17 +148,22 @@ export default function Posts() {
   }, []);
 
   useEffect(() => {
-    const timer = window.setTimeout(loadSearchIndex, 8000);
-    return () => window.clearTimeout(timer);
-  }, [loadSearchIndex]);
+    // 分享链接及浏览器后退可能直接带搜索词，不能等用户再次触碰搜索框。
+    if (keyword.trim()) loadSearchIndex();
+  }, [keyword, loadSearchIndex]);
 
   const filtered = useMemo(() => {
     let list = publishedPosts;
     if (cat) list = list.filter((p) => p.category === cat);
     if (tag) list = list.filter((p) => p.tags.includes(tag));
     const kw = keyword.trim().toLowerCase();
-    if (kw && searchIndex) {
-      list = list.filter((p) => searchIndex[p.slug]?.includes(kw));
+    if (kw) {
+      list = list.filter((p) => {
+        // 索引尚未就绪或下载失败时，仍按文章元信息搜索，不展示无关的全部文章。
+        const text = searchIndex?.[p.slug] ??
+          [p.title, p.description, p.category, ...p.tags].join(" ").toLowerCase();
+        return text.includes(kw);
+      });
     }
     return list;
   }, [cat, tag, keyword, searchIndex]);
@@ -348,19 +369,27 @@ export default function Posts() {
                 <ChevronLeft />
               </Button>
             </PaginationItem>
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
-              <PaginationItem key={n}>
-                <Button
-                  variant={n === current ? "default" : "outline"}
-                  size="icon"
-                  onClick={() => goToPage(n)}
-                  aria-label={"第 " + n + " 页"}
-                  aria-current={n === current ? "page" : undefined}
-                >
-                  {n}
-                </Button>
-              </PaginationItem>
-            ))}
+            {/* 页码窗口：首尾 + 当前页前后各 1 页，其余折叠成省略号。
+                此前逐页渲染全部按钮，文章多时会在 320~375px 宽的屏幕上横向溢出 */}
+            {paginationItems(current, totalPages).map((item, i) =>
+              item === "…" ? (
+                <PaginationItem key={"gap-" + i}>
+                  <PaginationEllipsis />
+                </PaginationItem>
+              ) : (
+                <PaginationItem key={item}>
+                  <Button
+                    variant={item === current ? "default" : "outline"}
+                    size="icon"
+                    onClick={() => goToPage(item)}
+                    aria-label={"第 " + item + " 页"}
+                    aria-current={item === current ? "page" : undefined}
+                  >
+                    {item}
+                  </Button>
+                </PaginationItem>
+              )
+            )}
             <PaginationItem>
               <Button
                 variant="outline"

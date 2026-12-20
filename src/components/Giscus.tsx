@@ -39,6 +39,16 @@ export default function Giscus() {
     const mount = () => {
       initialized.current = true;
 
+      // 首次需要时才预连接 giscus（脚本 + iframe 都是跨站资源）：
+      // 首页 / 列表页不再为永远用不到的评论区白开一条连接
+      if (!document.querySelector('link[rel="preconnect"][href="https://giscus.app"]')) {
+        const preconnect = document.createElement("link");
+        preconnect.rel = "preconnect";
+        preconnect.href = "https://giscus.app";
+        preconnect.crossOrigin = "anonymous";
+        document.head.appendChild(preconnect);
+      }
+
       // 加载 giscus 脚本
       const script = document.createElement("script");
       script.src = "https://giscus.app/client.js";

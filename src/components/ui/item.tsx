@@ -23,8 +23,11 @@ const itemGroupVariants = cva("flex w-full flex-col", {
 function ItemGroup({
   className,
   size = "default",
+  // 子项之间的发丝分隔线。用于「直接子项是包装元素、而不是 Item 本身」的列表：
+  // Item 的 last:border-b-0 只认自己的直接父元素，包装一层后每一行都会命中而丢掉分隔线。
+  divided = false,
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof itemGroupVariants>) {
+}: React.ComponentProps<"div"> & VariantProps<typeof itemGroupVariants> & { divided?: boolean }) {
   return (
     <div
       role="list"
@@ -32,6 +35,7 @@ function ItemGroup({
       data-size={size}
       className={cn(
         "group/item-group has-data-[size=sm]:gap-2.5 has-data-[size=xs]:gap-2",
+        divided && "divide-y divide-border",
         itemGroupVariants({ size, className })
       )}
       {...props}

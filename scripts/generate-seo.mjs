@@ -33,24 +33,32 @@ const imageFor = (image, title) => {
   };
 };
 
-const today = new Date().toISOString().slice(0, 10);
-const esc = (s) =>
-  String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-
 // ---------- URL 形态统一 ----------
 // GitHub Pages 静态托管下，文章页实际地址为 /posts/<slug>/（目录 index.html 形式），
 // 为避免 /posts/x 与 /posts/x/ 分裂，canonical/sitemap 统一使用带尾斜杠的形态。
 const postPath = (slug) => `/posts/${slug}/`;
 const postUrl = (slug) => baseUrl + postPath(slug);
+const esc = (s) =>
+  String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 // ---------- sitemap.xml ----------
+// lastmod 只在能追溯到真实内容变更时才写。此前固定写构建当天，会让搜索引擎
+// 每次部署（哪怕内容一字未改）都收到「全部页面已更新」的失真信号，久而久之 lastmod 会被忽略。
+// 首页 / 列表 / 归档的内容就是文章集合，所以取最新一次文章变更；
+// 友链 / 关于 / 组件页的变更时间无法从构建期数据得知，宁可省略（lastmod 是可选项）。
+const latestPostChange = posts
+  .map((p) => p.updated || p.published)
+  .filter(Boolean)
+  .sort()
+  .at(-1);
+
 const staticPages = [
-  { path: "/", lastmod: today, priority: "1.0", changefreq: "daily" },
-  { path: "/posts/", lastmod: today, priority: "0.8", changefreq: "daily" },
-  { path: "/archive/", lastmod: today, priority: "0.5", changefreq: "weekly" },
-  { path: "/friends/", lastmod: today, priority: "0.5", changefreq: "weekly" },
-  { path: "/about/", lastmod: today, priority: "0.5", changefreq: "monthly" },
-  { path: "/components/", lastmod: today, priority: "0.4", changefreq: "monthly" },
+  { path: "/", lastmod: latestPostChange, priority: "1.0", changefreq: "daily" },
+  { path: "/posts/", lastmod: latestPostChange, priority: "0.8", changefreq: "daily" },
+  { path: "/archive/", lastmod: latestPostChange, priority: "0.5", changefreq: "weekly" },
+  { path: "/friends/", priority: "0.5", changefreq: "weekly" },
+  { path: "/about/", priority: "0.5", changefreq: "monthly" },
+  { path: "/components/", priority: "0.4", changefreq: "monthly" },
 ];
 
 const urls = [
@@ -62,7 +70,7 @@ const urls = [
   })),
   ...posts.map((p) => ({
     loc: postUrl(p.slug),
-    lastmod: p.updated || p.published || today,
+    lastmod: p.updated || p.published,
     changefreq: "monthly",
     priority: "0.7",
     title: p.title,
@@ -77,8 +85,7 @@ ${urls
     (u) =>
       `  <url>
     <loc>${esc(u.loc)}</loc>
-    <lastmod>${u.lastmod}</lastmod>
-    <changefreq>${u.changefreq}</changefreq>
+${u.lastmod ? `    <lastmod>${u.lastmod.slice(0, 10)}</lastmod>\n` : ""}    <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
 ${u.image ? `    <image:image>
     <image:loc>${esc(u.image.loc)}</image:loc>

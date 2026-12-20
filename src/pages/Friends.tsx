@@ -44,21 +44,21 @@ function CopyIconButton({ text, label = "复制" }: { text: string; label?: stri
 
   return (
     <Tooltip>
+      {/* 直接触发器直接 asChild 到 Button：此前中间多包了一层 span，
+          Radix 的悬停 / 焦点事件绑在 span 上，键盘聚焦按钮时不一定触发提示 */}
       <TooltipTrigger asChild>
-        <span className="inline-flex shrink-0 text-muted-foreground">
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            onClick={() => {
-              void copyText(text, label + "成功");
-              setCopied(true);
-              setTimeout(() => setCopied(false), 1500);
-            }}
-            aria-label={label}
-          >
-            {copied ? <Check className="text-primary" /> : <Copy />}
-          </Button>
-        </span>
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          onClick={() => {
+            void copyText(text, label + "成功");
+            setCopied(true);
+            setTimeout(() => setCopied(false), 1500);
+          }}
+          aria-label={label}
+        >
+          {copied ? <Check className="text-primary" /> : <Copy />}
+        </Button>
       </TooltipTrigger>
       <TooltipContent>{copied ? "已复制" : label}</TooltipContent>
     </Tooltip>

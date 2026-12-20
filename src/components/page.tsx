@@ -17,7 +17,7 @@ import { Badge } from "@/components/ui/badge";
  * 页面只负责组合，字号与间距就不会再各自漂移。
  *
  * 字号基线（UI 层）：
- *   页面标题 24 → 30px（md）  700
+ *   页面标题 30 → 36px（md）  700
  *   区块标题 18px             700
  *   卡片标题 16px             600  （见 CardTitle）
  *   正文      14px            400
@@ -111,19 +111,24 @@ export function SectionHeading({
 export function SectionLabel({
   children,
   className,
+  as: Tag = "div",
+  id,
 }: {
   children: ReactNode;
   className?: string;
+  as?: "div" | "h2" | "h3";
+  id?: string;
 }) {
   return (
-    <div
+    <Tag
+      id={id}
       className={cn(
         "text-xs font-semibold tracking-wider text-muted-foreground uppercase",
         className
       )}
     >
       {children}
-    </div>
+    </Tag>
   );
 }
 

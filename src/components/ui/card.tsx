@@ -16,7 +16,9 @@ function Card({
       data-slot="card"
       data-size={size}
       className={cn(
-        size === "flush" && "cv-auto gap-0 py-0",
+        // 放在基础 gap-4 py-4 之后：twMerge 以后出现的同名工具类为准，
+        // 写在前面会被基础内边距覆盖，flush 卡片的封面就无法贴边
+        "data-[size=flush]:cv-auto data-[size=flush]:gap-0 data-[size=flush]:py-0",
         "group/card flex flex-col gap-4 overflow-hidden rounded-xl bg-card py-4 text-sm text-card-foreground ring-1 ring-foreground/10 has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:gap-3 data-[size=sm]:py-3 data-[size=sm]:has-data-[slot=card-footer]:pb-0 data-[size=cozy]:gap-3 data-[size=cozy]:px-4 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
         // 悬停只改描边颜色：全站是「直角 + 细描边 + 无阴影」的平面语言，
         // 位移与投影属于另一套视觉体系（且位移会让网格里的卡片互相错位）。

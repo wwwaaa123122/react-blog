@@ -151,7 +151,9 @@ src/
 
 构建时（`pnpm build`）自动生成以下文件到 `dist/`：
 
-- **`sitemap.xml`** — 全站 URL 列表（首页 / 列表页 / 每篇文章），含 lastmod、changefreq、priority
+- **`sitemap.xml`** — 全站 URL 列表（首页 / 列表页 / 每篇文章 / 组件预览页）。`lastmod` 只在能追溯到内容变更时写入：
+  文章页取发布 / 更新日期，首页 / 列表 / 归档取最新一次文章变更；友链、关于等页面没有可靠的来源，宁可不写。
+  `scripts/layout-check.mts` 会校验 sitemap 中每个地址都有对应的预渲染页面，且 `lastmod` 不是构建当天
 - **`llms.txt`** — 遵循 [llmstxt.org](https://llmstxt.org/) 规范，为 LLM 提供站点与文章索引（首页 `<link>` 与页脚均有引用）
 - **`robots.txt`** — 允许爬虫抓取并指向 `sitemap.xml`
 - **`src/data/cover-sizes.json`** — 构建时由 `scripts/cover-sizes.mjs` 自动解析 `public/` 下封面图尺寸，用于 OG 分享卡片（`og:image:width/height`）与 RSS `media:content` 的尺寸标注

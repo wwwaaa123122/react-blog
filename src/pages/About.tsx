@@ -73,7 +73,7 @@ export default function About() {
             <AvatarFallback>{profileConfig.name.slice(0, 1)}</AvatarFallback>
           </Avatar>
           <div className="min-w-0">
-            <h2 className="text-lg font-bold tracking-tight">{profileConfig.name}</h2>
+            <p className="text-lg font-bold tracking-tight">{profileConfig.name}</p>
             <p className="mt-1 text-sm text-muted-foreground">{profileConfig.bio}</p>
           </div>
         </div>
@@ -83,7 +83,7 @@ export default function About() {
           <p>这个博客主要分享网络技术、服务器部署、内网穿透、静态网站搭建、CDN 优化、容器化部署等教程与实践经验，偶尔记录生活。</p>
         </div>
 
-        <SectionHeading as="h3" className="mb-3">联系方式</SectionHeading>
+        <SectionHeading className="mb-3">联系方式</SectionHeading>
         <div className="mb-8 flex flex-wrap gap-2">
           <Button asChild variant="outline" size="sm">
             <a href="https://space.bilibili.com/3493078983772353" target="_blank" rel="noreferrer noopener">
@@ -109,7 +109,7 @@ export default function About() {
 
         <Separator className="mb-8" />
 
-        <SectionHeading as="h3" className="mb-3">关注领域与技术</SectionHeading>
+        <SectionHeading className="mb-3">关注领域与技术</SectionHeading>
         <div className="mb-8 grid gap-3 sm:grid-cols-2">
           <Card size="sm">
             <CardHeader>
@@ -133,7 +133,7 @@ export default function About() {
           </Card>
         </div>
 
-        <SectionHeading as="h3" className="mb-3">关于本站</SectionHeading>
+        <SectionHeading className="mb-3">关于本站</SectionHeading>
         <p className="mb-8 text-sm leading-relaxed text-muted-foreground">
           本站建于 2025 年，是一个记录个人技术探索与生活的极简博客。
           界面由 Preact 11 + shadcn/ui + Tailwind v4 搭建，采用构建期预渲染、

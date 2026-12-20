@@ -188,24 +188,30 @@ export default function PostDetail() {
         path={"/posts/" + post.slug + "/"} keywords={post.tags} ogType="article" ogImage={post.image}
         articlePublished={post.published} articleModified={post.updated}
         articleSection={post.category} articleTags={post.tags} />
-      {/* 文章页整体（面包屑 + 正文 + 目录）收进一个 960px 的居中列：
-          正文列 720 + 间距 + 目录 224，这样面包屑与标题左边缘对齐，
-          此前面包屑贴着容器左沿、正文被 mx-auto 又推进 64px，两者错位 */}
+      {/* 文章页整体收进一个 960px 的居中列（正文列 720 + 间距 + 目录 224）。
+          面包屑放在正文列内部而不是外层容器左沿：否则在平板 / 无目录的桌面上，
+          正文列居中而面包屑贴着容器左边，两者左边缘错位。 */}
       <div className="mx-auto max-w-248">
-      <Breadcrumb items={[{ label: "文章", to: "/posts/" }, { label: post.title }]} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleJsonLd(post)) }} />
+      <div className="flex flex-col gap-8 lg:flex-row lg:justify-between lg:gap-12">
+        {/* 正文列：没有目录时保持 720px 阅读宽度并居中；有目录时占满目录左侧的剩余宽度 */}
+        <div
+          className={cn(
+            "mx-auto w-full min-w-0 max-w-180 lg:mx-0",
+            toc.length > 1 && "lg:max-w-none lg:flex-1"
+          )}
+        >
+        <Breadcrumb items={[{ label: "文章", to: "/posts/" }, { label: post.title }]} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleJsonLd(post)) }} />
 
-      {/* 阅读进度条：随滚动推进，scaleX 走合成器不触发回流 */}
-      {/* key：客户端在文章之间跳转时组件不卸载，必须重挂载以重新测量新正文 */}
-      <ReadingProgress key={post.slug} target={articleRef} />
+        {/* 阅读进度条：随滚动推进，scaleX 走合成器不触发回流 */}
+        {/* key：客户端在文章之间跳转时组件不卸载，必须重挂载以重新测量新正文 */}
+        <ReadingProgress key={post.slug} target={articleRef} />
 
-      {/* 双栏布局：文章 + 右侧目录 */}
-      <div className="flex gap-8 lg:gap-12 relative">
         {/* 文章主体 */}
         <article
           ref={articleRef}
           data-prerendered-post={post.slug}
-          className="min-w-0 flex-1 max-w-180 mx-auto"
+          className="min-w-0"
         >
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight leading-tight mb-4">
             {post.title}
@@ -411,6 +417,7 @@ export default function PostDetail() {
           {/* key：文章间跳转时重新注入 giscus，否则 iframe 仍显示上一篇的评论区 */}
           <Giscus key={post.slug} />
         </article>
+        </div>
 
         {/* 桌面端：右侧目录 */}
         {toc.length > 1 && (
