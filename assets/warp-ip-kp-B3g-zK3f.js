@@ -6,7 +6,7 @@ var e=`<div class="markdown"><h2 id="ip属地">ip属地</h2>
 <p>创建完账号登录后，打开<a href="https://tunnelbroker.net/account.php" target="_blank" rel="noreferrer noopener">个人信息页面</a>，这里可以抓包，也可以直接用<a href="https://greasyfork.org/zh-CN/scripts/541616-tunnelbroker-%E6%9B%B4%E5%A4%9A%E5%9C%B0%E5%8C%BA" target="_blank" rel="noreferrer noopener">脚本（推荐）</a>安装插件后再次选择国家，就会出现朝鲜、南极洲等原来不可见地区，脚本需要记住国家代码，f12将原有的国家代码改为你要的国家的代码。</p>
 <h3 id="创建隧道">创建隧道</h3>
 <p>打开创建<a href="https://tunnelbroker.net/new_tunnel.php" target="_blank" rel="noreferrer noopener">隧道页面</a>，IPv4 Endpoint填你的公网IPv4 地址，下面选择一个隧道服务器，可以直接选择你服务器附近地区的隧道服务器，也可以全部 ping 一遍，选择延迟最低的。推荐使用/48 作为服务器IPv6 段，但由于新账号的原因，可能需要 24~72 小时才能分配，就像这样</p>
-<p><img src="/react-blog/images/screenshot2026-09-06-12-45-14-660commicrosoftemmx.webp" alt="" loading="lazy" decoding="async"/></p>
+<p><img src="/react-blog/images/screenshot2026-09-06-12-45-14-660commicrosoftemmx.webp" alt="TunnelBroker 新建隧道页面：Routed /48 前缀提示需要等待 24 到 72 小时才能分配" loading="lazy" decoding="async"/></p>
 <p>这段时间可以先用/64 做连通性测试</p>
 <h2 id="配置vps">配置VPS</h2>
 <p><strong>此部分为AI生成</strong><br/>
@@ -132,15 +132,15 @@ curl -6 https://api64.ipify.org
 <h2 id="配置warp">配置warp</h2>
 <p>不推荐直接使用warp CLI，建议使用3x-ui，能在面板直观创建入站、出站。</p>
 <p>创建入站及配置客户端后，点击侧栏出站</p>
-<p><img src="/react-blog/images/screenshot2026-09-06-13-05-07-556commicrosoftemmx.webp" alt="" loading="lazy" decoding="async"/></p>
+<p><img src="/react-blog/images/screenshot2026-09-06-13-05-07-556commicrosoftemmx.webp" alt="3x-ui 面板侧栏的「出站」列表页面" loading="lazy" decoding="async"/></p>
 <p>编辑配置中只需要改为IPV6 优先</p>
-<p><img src="/react-blog/images/screenshot2026-09-06-13-07-18-743commicrosoftemmx.webp" alt="" loading="lazy" decoding="async"/></p>
+<p><img src="/react-blog/images/screenshot2026-09-06-13-07-18-743commicrosoftemmx.webp" alt="3x-ui 出站编辑页面，域名解析策略改为 IPv6 优先" loading="lazy" decoding="async"/></p>
 <p>再将warp移动到第一个，至此，配置完成，只需等待同步</p>
 <h2 id="体验">体验</h2>
 <p>等待了接近半个月，B站终于将warp的IP标为朝鲜</p>
-<p><img src="/react-blog/images/screenshot2026-09-06-13-10-55-395markvia.webp" alt="" loading="lazy" decoding="async"/></p>
-<p><img src="/react-blog/images/screenshot2026-09-06-13-11-09-365markvia.webp" alt="" loading="lazy" decoding="async"/></p>
+<p><img src="/react-blog/images/screenshot2026-09-06-13-10-55-395markvia.webp" alt="B 站 IP 属地显示为朝鲜的截图（一）" loading="lazy" decoding="async"/></p>
+<p><img src="/react-blog/images/screenshot2026-09-06-13-11-09-365markvia.webp" alt="B 站 IP 属地显示为朝鲜的截图（二）" loading="lazy" decoding="async"/></p>
 <p>B站评论区文章IP归属都会显示为朝鲜，主页需要1~3 周才会改变</p>
 <p>这里贴一张B站评论测试图</p>
-<p><img src="/react-blog/images/screenshot2026-09-06-13-14-38-528tvdanmakubili.webp" alt="" loading="lazy" decoding="async"/></p>
+<p><img src="/react-blog/images/screenshot2026-09-06-13-14-38-528tvdanmakubili.webp" alt="B 站评论区评论测试截图，评论的 IP 属地显示为朝鲜" loading="lazy" decoding="async"/></p>
 <p>也是可以愉快地发评论了😋</p></div>`,t=[{level:2,text:`ip属地`,id:`ip属地`},{level:2,text:`tunelbroker`,id:`tunelbroker`},{level:3,text:`注册`,id:`注册`},{level:3,text:`创建隧道`,id:`创建隧道`},{level:2,text:`配置VPS`,id:`配置vps`},{level:3,text:`临时测试`,id:`临时测试`},{level:3,text:`配置持久化`,id:`配置持久化`},{level:3,text:`防火墙`,id:`防火墙`},{level:3,text:`Routed /64和/48`,id:`routed-64和-48`},{level:2,text:`配置warp`,id:`配置warp`},{level:2,text:`体验`,id:`体验`}],n={html:e,toc:t};export{n as default,e as html,t as toc};

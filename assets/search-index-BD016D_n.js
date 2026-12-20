@@ -16,7 +16,7 @@ var e={"warp-ip-kp":`使用tunnelbroker隧道与warp获取任意地区ip（朝�
 
 打开创建[隧道页面](https://tunnelbroker.net/new_tunnel.php)，ipv4 endpoint填你的公网ipv4 地址，下面选择一个隧道服务器，可以直接选择你服务器附近地区的隧道服务器，也可以全部 ping 一遍，选择延迟最低的。推荐使用/48 作为服务器ipv6 段，但由于新账号的原因，可能需要 24~72 小时才能分配，就像这样 
 
-![](/images/screenshot2026-09-06-12-45-14-660commicrosoftemmx.webp)
+![tunnelbroker 新建隧道页面：routed /48 前缀提示需要等待 24 到 72 小时才能分配](/images/screenshot2026-09-06-12-45-14-660commicrosoftemmx.webp)
 
 这段时间可以先用/64 做连通性测试
 
@@ -229,11 +229,11 @@ tunnelbroker 创建隧道后通常还会提供 routed \`/64\` 或 \`/48\`。隧�
 
 创建入站及配置客户端后，点击侧栏出站 
 
-![](/images/screenshot2026-09-06-13-05-07-556commicrosoftemmx.webp)
+![3x-ui 面板侧栏的「出站」列表页面](/images/screenshot2026-09-06-13-05-07-556commicrosoftemmx.webp)
 
 编辑配置中只需要改为ipv6 优先 
 
-![](/images/screenshot2026-09-06-13-07-18-743commicrosoftemmx.webp)
+![3x-ui 出站编辑页面，域名解析策略改为 ipv6 优先](/images/screenshot2026-09-06-13-07-18-743commicrosoftemmx.webp)
 
 再将warp移动到第一个，至此，配置完成，只需等待同步
 
@@ -241,15 +241,15 @@ tunnelbroker 创建隧道后通常还会提供 routed \`/64\` 或 \`/48\`。隧�
 
 等待了接近半个月，b站终于将warp的ip标为朝鲜
 
-![](/images/screenshot2026-09-06-13-10-55-395markvia.webp)
+![b 站 ip 属地显示为朝鲜的截图（一）](/images/screenshot2026-09-06-13-10-55-395markvia.webp)
 
-![](/images/screenshot2026-09-06-13-11-09-365markvia.webp)
+![b 站 ip 属地显示为朝鲜的截图（二）](/images/screenshot2026-09-06-13-11-09-365markvia.webp)
 
 b站评论区文章ip归属都会显示为朝鲜，主页需要1~3 周才会改变
 
 这里贴一张b站评论测试图
 
-![](/images/screenshot2026-09-06-13-14-38-528tvdanmakubili.webp)
+![b 站评论区评论测试截图，评论的 ip 属地显示为朝鲜](/images/screenshot2026-09-06-13-14-38-528tvdanmakubili.webp)
 
 也是可以愉快地发评论了😋
 
@@ -1199,7 +1199,7 @@ import { siteconfig } from "../config";
 ### 单语言404.astro  
 此方法直接在**src/pages**目录下创建404.astro即可  
 由于我没有语言的404，这里附上二叉树树的404界面  
-预览：![2x-404](../images/2x-404.webp)
+预览：![404 页面预览：大号 404 数字与返回首页、文章归档按钮](../images/2x-404.webp)
 \`\`\`astro
 ---
 import layout from "@/layouts/layout.astro";

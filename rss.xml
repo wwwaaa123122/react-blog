@@ -6,7 +6,7 @@
     <description>分享网络技术、服务器部署、内网穿透、静态网站搭建、CDN优化、容器化部署等技术教程与实践经验的个人技术博客，专注于云原生、无服务器架构和前后端开发</description>
     <language>zh-CN</language>
     <atom:link href="https://xc-lr.cn/rss.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 14 Nov 2026 09:49:47 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 05:58:06 GMT</lastBuildDate>
   <item>
     <title>使用tunnelbroker隧道与warp获取任意地区IP（朝鲜）</title>
     <link>https://xc-lr.cn/posts/warp-ip-kp/</link>
@@ -22,7 +22,7 @@
 <p>创建完账号登录后，打开<a href="https://tunnelbroker.net/account.php" target="_blank" rel="noreferrer noopener">个人信息页面</a>，这里可以抓包，也可以直接用<a href="https://greasyfork.org/zh-CN/scripts/541616-tunnelbroker-%E6%9B%B4%E5%A4%9A%E5%9C%B0%E5%8C%BA" target="_blank" rel="noreferrer noopener">脚本（推荐）</a>安装插件后再次选择国家，就会出现朝鲜、南极洲等原来不可见地区，脚本需要记住国家代码，f12将原有的国家代码改为你要的国家的代码。</p>
 <h3 id="创建隧道">创建隧道</h3>
 <p>打开创建<a href="https://tunnelbroker.net/new_tunnel.php" target="_blank" rel="noreferrer noopener">隧道页面</a>，IPv4 Endpoint填你的公网IPv4 地址，下面选择一个隧道服务器，可以直接选择你服务器附近地区的隧道服务器，也可以全部 ping 一遍，选择延迟最低的。推荐使用/48 作为服务器IPv6 段，但由于新账号的原因，可能需要 24~72 小时才能分配，就像这样</p>
-<p><img src="https://xc-lr.cn/react-blog/images/screenshot2026-09-06-12-45-14-660commicrosoftemmx.webp" alt="" loading="lazy" decoding="async"/></p>
+<p><img src="https://xc-lr.cn/react-blog/images/screenshot2026-09-06-12-45-14-660commicrosoftemmx.webp" alt="TunnelBroker 新建隧道页面：Routed /48 前缀提示需要等待 24 到 72 小时才能分配" loading="lazy" decoding="async"/></p>
 <p>这段时间可以先用/64 做连通性测试</p>
 <h2 id="配置vps">配置VPS</h2>
 <p><strong>此部分为AI生成</strong><br/>
@@ -148,17 +148,17 @@ curl -6 https://api64.ipify.org
 <h2 id="配置warp">配置warp</h2>
 <p>不推荐直接使用warp CLI，建议使用3x-ui，能在面板直观创建入站、出站。</p>
 <p>创建入站及配置客户端后，点击侧栏出站</p>
-<p><img src="https://xc-lr.cn/react-blog/images/screenshot2026-09-06-13-05-07-556commicrosoftemmx.webp" alt="" loading="lazy" decoding="async"/></p>
+<p><img src="https://xc-lr.cn/react-blog/images/screenshot2026-09-06-13-05-07-556commicrosoftemmx.webp" alt="3x-ui 面板侧栏的「出站」列表页面" loading="lazy" decoding="async"/></p>
 <p>编辑配置中只需要改为IPV6 优先</p>
-<p><img src="https://xc-lr.cn/react-blog/images/screenshot2026-09-06-13-07-18-743commicrosoftemmx.webp" alt="" loading="lazy" decoding="async"/></p>
+<p><img src="https://xc-lr.cn/react-blog/images/screenshot2026-09-06-13-07-18-743commicrosoftemmx.webp" alt="3x-ui 出站编辑页面，域名解析策略改为 IPv6 优先" loading="lazy" decoding="async"/></p>
 <p>再将warp移动到第一个，至此，配置完成，只需等待同步</p>
 <h2 id="体验">体验</h2>
 <p>等待了接近半个月，B站终于将warp的IP标为朝鲜</p>
-<p><img src="https://xc-lr.cn/react-blog/images/screenshot2026-09-06-13-10-55-395markvia.webp" alt="" loading="lazy" decoding="async"/></p>
-<p><img src="https://xc-lr.cn/react-blog/images/screenshot2026-09-06-13-11-09-365markvia.webp" alt="" loading="lazy" decoding="async"/></p>
+<p><img src="https://xc-lr.cn/react-blog/images/screenshot2026-09-06-13-10-55-395markvia.webp" alt="B 站 IP 属地显示为朝鲜的截图（一）" loading="lazy" decoding="async"/></p>
+<p><img src="https://xc-lr.cn/react-blog/images/screenshot2026-09-06-13-11-09-365markvia.webp" alt="B 站 IP 属地显示为朝鲜的截图（二）" loading="lazy" decoding="async"/></p>
 <p>B站评论区文章IP归属都会显示为朝鲜，主页需要1~3 周才会改变</p>
 <p>这里贴一张B站评论测试图</p>
-<p><img src="https://xc-lr.cn/react-blog/images/screenshot2026-09-06-13-14-38-528tvdanmakubili.webp" alt="" loading="lazy" decoding="async"/></p>
+<p><img src="https://xc-lr.cn/react-blog/images/screenshot2026-09-06-13-14-38-528tvdanmakubili.webp" alt="B 站评论区评论测试截图，评论的 IP 属地显示为朝鲜" loading="lazy" decoding="async"/></p>
 <p>也是可以愉快地发评论了😋</p></div>]]></content:encoded>
     <media:content url="https://xc-lr.cn/react-blog/images/tunelbrokerwarp.webp" medium="image"/>
   </item>
@@ -990,7 +990,7 @@ import { siteConfig } from &quot;../config&quot;;
 <h3 id="单语言404-astro">单语言404.astro</h3>
 <p>此方法直接在<strong>src/pages</strong>目录下创建404.astro即可<br/>
 由于我没有语言的404，这里附上二叉树树的404界面<br/>
-预览：<img src="https://xc-lr.cn/react-blog/images/2x-404.webp" alt="2x-404" loading="lazy" decoding="async"/></p>
+预览：<img src="https://xc-lr.cn/react-blog/images/2x-404.webp" alt="404 页面预览：大号 404 数字与返回首页、文章归档按钮" loading="lazy" decoding="async"/></p>
 <div class="code-block my-4 overflow-hidden rounded-lg border border-border"><div class="flex items-center justify-between gap-2 bg-muted/60 px-3.5 py-2"><div class="flex items-center gap-2.5"><div class="flex items-center gap-1.5 opacity-70"><span class="size-2 rounded-full bg-destructive/70"></span><span class="size-2 rounded-full bg-chart-3/70"></span><span class="size-2 rounded-full bg-chart-5/70"></span></div><span data-slot="badge" data-variant="secondary" class="group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-none border border-transparent px-2 py-0.5 font-medium whitespace-nowrap transition-all focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;&gt;svg]:pointer-events-none [&amp;&gt;svg]:size-3! bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80 font-mono text-xs">astro</span></div><button data-slot="button" data-variant="muted" data-size="xs" class="group/button inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 text-muted-foreground hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50 h-6 gap-1 rounded-md px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-3" type="button" data-copy-code="" data-copied="false" aria-label="复制代码" aria-live="polite"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy" aria-hidden="true" data-icon="inline-start" data-copy-icon=""><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true" data-icon="inline-start" data-check-icon=""><path d="M20 6 9 17l-5-5"></path></svg><span data-copy-label="">复制</span></button></div><div data-orientation="horizontal" role="none" data-slot="separator" class="shrink-0 bg-border data-horizontal:h-px data-horizontal:w-full data-vertical:w-px data-vertical:self-stretch"></div><pre class="!m-0 !rounded-none !border-0 overflow-x-auto" tabindex="0"><code class="language-astro">---
 import Layout from &quot;@/layouts/Layout.astro&quot;;
 import MainGridLayout from &quot;@/layouts/MainGridLayout.astro&quot;;
