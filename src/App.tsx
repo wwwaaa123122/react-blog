@@ -1,5 +1,7 @@
 import { lazy, Suspense, type ComponentType } from "react";
-import { Routes, Route, Navigate } from "./lib/router";
+import { Routes, Route, Navigate, useLocation } from "./lib/router";
+import { getPostBySlug } from "./lib/posts";
+import { Skeleton } from "./components/ui/skeleton";
 import { assetUrl } from "./lib/base";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
@@ -29,6 +31,52 @@ function withSuspense(Component: ComponentType) {
     <Suspense fallback={<LazyFallback />}>
       <Component />
     </Suspense>
+  );
+}
+
+function SkeletonBar({ className }: { className: string }) {
+  return (
+    <div className={className} aria-hidden="true">
+      <Skeleton className="h-full w-full" />
+    </div>
+  );
+}
+
+/** 文章详情骨架屏：标题从同步元数据直接渲染，正文/封面用占位块，
+ * 避免站内跳转时整页只剩转圈与白屏感。 */
+function PostDetailFallback() {
+  const { pathname } = useLocation();
+  const slug = decodeURIComponent(pathname.replace(/^\/posts\//, "").replace(/\/$/, ""));
+  const post = getPostBySlug(slug);
+  return (
+    <div className="mx-auto w-full max-w-180" aria-busy="true" aria-label="文章加载中">
+      <SkeletonBar className="mb-6 h-4 w-32" />
+      {post ? (
+        <h1 className="mb-4 text-3xl leading-tight font-bold tracking-tight md:text-4xl">
+          {post.title}
+        </h1>
+      ) : (
+        <div className="mb-4 space-y-2">
+          <SkeletonBar className="h-9 w-4/5" />
+          <SkeletonBar className="h-9 w-3/5" />
+        </div>
+      )}
+      <div className="mb-6 flex flex-wrap gap-3 border-b border-border pb-6">
+        <SkeletonBar className="h-4 w-24" />
+        <SkeletonBar className="h-4 w-20" />
+        <SkeletonBar className="h-4 w-16" />
+      </div>
+      {post?.image && <SkeletonBar className="mb-8 aspect-2/1 w-full" />}
+      <div className="space-y-3">
+        <SkeletonBar className="h-4 w-full" />
+        <SkeletonBar className="h-4 w-11/12" />
+        <SkeletonBar className="h-4 w-full" />
+        <SkeletonBar className="h-4 w-4/5" />
+        <SkeletonBar className="mt-6 h-4 w-2/5" />
+        <SkeletonBar className="h-4 w-full" />
+        <SkeletonBar className="h-4 w-10/12" />
+      </div>
+    </div>
   );
 }
 
@@ -71,7 +119,7 @@ export default function App({ pages = {} }: { pages?: AppPages } = {}) {
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/posts" element={withSuspense(P.Posts)} />
-        <Route path="/posts/:slug" element={withSuspense(P.PostDetail)} />
+        <Route path="/posts/:slug" element={<Suspense fallback={<PostDetailFallback />}><P.PostDetail /></Suspense>} />
         <Route path="/friends" element={withSuspense(P.Friends)} />
         <Route path="/about" element={withSuspense(P.About)} />
         <Route path="/archive" element={withSuspense(P.Archive)} />

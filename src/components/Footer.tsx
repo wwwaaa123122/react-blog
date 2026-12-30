@@ -72,30 +72,32 @@ export default function Footer() {
                   key={l.label}
                   asChild
                   variant="ghost"
-                  size="icon-sm"
+                  size="sm"
                   aria-label={l.label}
                   title={l.label}
                 >
                   <a href={assetUrl(l.href)} target="_blank" rel="noreferrer noopener">
                     {l.icon === "sitemap" ? (
-                      <Map className="size-3.5" />
+                      <Map data-icon="inline-start" />
                     ) : l.icon === "rss" ? (
-                      <Rss className="size-3.5" />
+                      <Rss data-icon="inline-start" />
                     ) : (
-                      <FileText className="size-3.5" />
+                      <FileText data-icon="inline-start" />
                     )}
+                    <span className="text-xs">{l.label}</span>
                   </a>
                 </Button>
               ))}
 
               <Button
                 variant="ghost"
-                size="icon-sm"
+                size="sm"
                 onClick={scrollTop}
                 aria-label="回到顶部"
                 title="回到顶部"
               >
-                <ArrowUp className="size-3.5 text-muted-foreground" />
+                <ArrowUp data-icon="inline-start" className="text-muted-foreground" />
+                <span className="text-xs">回到顶部</span>
               </Button>
             </div>
           </nav>

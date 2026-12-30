@@ -2,6 +2,7 @@ import { Link } from "../lib/router";
 import type { Post } from "../types";
 import { responsiveImageSrc } from "../lib/post-image";
 import { PostMeta, TagList } from "../components/page";
+import { preloadPostContent } from "../lib/post-content";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 
@@ -16,13 +17,14 @@ export default function PostCard({ post }: { post: Post }) {
   );
 
   return (
-    <Card size="flush" variant="interactive" className="group relative">
+    <Card size="flush" variant="interactive" className="group relative h-full">
       {cover && (
         <CardContent className="relative overflow-hidden p-0">
           {/* 封面是标题链接的视觉重复：移出 Tab 顺序与无障碍树，
               避免读屏/键盘用户在同一张卡片上遇到两个指向相同文章的链接 */}
           <Link
             to={"/posts/" + post.slug}
+            onMouseEnter={() => preloadPostContent(post.slug)}
             className="block bg-secondary"
             tabIndex={-1}
             aria-hidden="true"
@@ -32,6 +34,8 @@ export default function PostCard({ post }: { post: Post }) {
               srcSet={cover.srcSet}
               sizes={cover.sizes}
               alt=""
+              width={720}
+              height={360}
               className="aspect-2/1 w-full object-cover ring-1 ring-inset ring-border transition-transform duration-300 group-hover:scale-105 dark:brightness-90"
               loading="lazy"
               decoding="async"
@@ -52,6 +56,9 @@ export default function PostCard({ post }: { post: Post }) {
           <h2 className="font-heading text-lg leading-snug font-semibold">
             <Link
               to={"/posts/" + post.slug}
+              onMouseEnter={() => preloadPostContent(post.slug)}
+              onFocus={() => preloadPostContent(post.slug)}
+              onTouchStart={() => preloadPostContent(post.slug)}
               className="text-foreground transition-colors duration-150 after:absolute after:inset-0 group-hover:text-primary"
             >
               {post.title}
@@ -61,9 +68,9 @@ export default function PostCard({ post }: { post: Post }) {
         <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
           {post.description}
         </p>
-        <PostMeta post={post} className="mt-3" />
+        <PostMeta post={post} className="mt-auto pt-3" />
         {/* 标签浮在整卡链接之上，保证筛选仍可点 */}
-        <div className="relative z-10 mt-auto pt-2.5">
+        <div className="relative z-10 pt-2.5">
           <TagList tags={post.tags} />
         </div>
       </CardContent>

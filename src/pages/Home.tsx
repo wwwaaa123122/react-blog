@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "../lib/router";
 import { ArrowRight, BookOpen, ChevronRight, Mail, Rss } from "lucide-react";
 import { publishedPosts, getAllTags } from "../lib/posts";
+import { preloadPostContent } from "../lib/post-content";
 import { usePrefersReducedMotion } from "../lib/motion";
 import { siteConfig } from "../config/site";
 import { profileConfig } from "../config/profile";
@@ -57,8 +58,11 @@ function PostListItem({ post }: { post: typeof publishedPosts[0] }) {
   // 横版文字封面裁掉近四成（"tunnelbroker warp" 只剩半截）。
   const cover = responsiveImageSrc(post.image, [112, 128], "(min-width: 640px) 128px, 112px");
 
+  // 不用 cv-auto(content-visibility)：contain-intrinsic-size 的 320px 占位
+  // 与实际行高(~97px)差太多，渲染时整列上移造成桌面首页 CLS 0.22；
+  // 首页只有 8 行，直接渲染成本可忽略。
   return (
-    <div className="cv-auto group/row transition-colors duration-150 hover:bg-muted/40">
+    <div className="group/row transition-colors duration-150 hover:bg-muted/40">
       <Item variant="divided" size="default">
         {cover && (
           <ItemMedia className="self-start">
@@ -66,6 +70,7 @@ function PostListItem({ post }: { post: typeof publishedPosts[0] }) {
                 避免同一篇文章产生两个同名焦点目标 */}
             <Link
               to={"/posts/" + post.slug}
+              onMouseEnter={() => preloadPostContent(post.slug)}
               tabIndex={-1}
               aria-hidden="true"
               className="block shrink-0 overflow-hidden bg-secondary ring-1 ring-inset ring-border transition-colors duration-200 group-hover/row:ring-primary/40"
@@ -75,6 +80,8 @@ function PostListItem({ post }: { post: typeof publishedPosts[0] }) {
                 srcSet={cover.srcSet}
                 sizes={cover.sizes}
                 alt=""
+                width={128}
+                height={72}
                 className="aspect-video w-28 object-cover transition-transform duration-300 group-hover/row:scale-105 sm:w-32 dark:brightness-90"
                 loading="lazy"
                 decoding="async"
@@ -82,17 +89,20 @@ function PostListItem({ post }: { post: typeof publishedPosts[0] }) {
             </Link>
           </ItemMedia>
         )}
-        <ItemContent className="min-w-0 flex-1">
+        <ItemContent className="min-w-0 flex-1 self-stretch">
           <ItemTitle variant="lg">
             <Link
               to={"/posts/" + post.slug}
+              onMouseEnter={() => preloadPostContent(post.slug)}
+              onFocus={() => preloadPostContent(post.slug)}
+              onTouchStart={() => preloadPostContent(post.slug)}
               className="text-foreground transition-colors duration-150 hover:text-primary"
             >
               {post.title}
             </Link>
           </ItemTitle>
           <ItemDescription className="mb-0.5">{post.description}</ItemDescription>
-          <PostMeta post={post} className="mt-1" />
+          <PostMeta post={post} className="mt-auto pt-1" />
         </ItemContent>
         {/* 行尾箭头：桌面端 hover 才出现，给"这一整行可点"一个明确的落点 */}
         <ChevronRight
@@ -105,10 +115,10 @@ function PostListItem({ post }: { post: typeof publishedPosts[0] }) {
 }
 
 /** 侧栏分组：与文章页目录共用「小标签 + 细分隔线」的堆叠规则。 */
-function AsideSection({ label, children }: { label: string; children: ReactNode }) {
+function AsideSection({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
   const headingId = `aside-${label}`;
   return (
-    <section aria-labelledby={headingId} className="py-5 first:pt-0 last:pb-0">
+    <section aria-labelledby={headingId} className={`py-5 first:pt-0 last:pb-0 ${className ?? ""}`}>
       <SectionLabel as="h2" id={headingId} className="mb-3">{label}</SectionLabel>
       {children}
     </section>
@@ -195,7 +205,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(websiteJsonLd()) }} />
 
       {/* Hero：头像 + 名字/一句话简介，右侧用站点统计压住版心，底部一条导线收口 */}
-      <section className="mb-10 border-b border-border pb-8 md:mb-14 md:pb-10">
+      <section className="mb-8 border-b border-border pb-6 md:mb-10 md:pb-8">
         <div className="flex flex-wrap items-start justify-between gap-x-10 gap-y-6">
           <div className="flex min-w-0 items-start gap-4 md:gap-5">
             <Avatar size="lg" className="size-14 shrink-0 md:size-16">
@@ -227,7 +237,7 @@ export default function Home() {
           </dl>
         </div>
 
-        <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
           {reducedMotion || !typingPlayed ? (
             siteConfig.description
           ) : (
@@ -240,7 +250,7 @@ export default function Home() {
         {/* 按钮区：自然宽度换行，顺序 阅读文章→Telegram→X→GitHub→Bilibili，
             让短小的 X 挤进第 1 排，GitHub+Bilibili 成对落到第 2 排。
             按钮统一 size="lg" 等宽高，避免相邻按钮高度不一而"歪" */}
-        <div className="mt-6 flex flex-wrap items-center gap-2">
+        <div className="mt-5 flex flex-wrap items-center gap-2">
           {/* 深色按钮 + 白字：浅色模式靠自身对比即可，
               深色模式由 ShimmerButton 用 dark:border-foreground/25 描边与背景分开 */}
           <ShimmerButton
@@ -268,6 +278,21 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {/* 移动端分类/标签入口：侧栏在窄屏排在文章之后发现性低，
+          这里在 Hero 下给一排可横滑 chips 直达筛选页（md 以上由侧栏承担） */}
+      <nav aria-label="分类与标签" className="scrollbar-none scroll-fade-x -mt-2 mb-8 flex gap-1.5 overflow-x-auto pr-10 md:hidden">
+        {stats.categories.map((cat) => (
+          <Link key={cat} to={"/posts?cat=" + encodeURIComponent(cat)} className="shrink-0">
+            <Badge variant="secondary" size="xs">{cat} · {stats.categoryCounts[cat] || 0}</Badge>
+          </Link>
+        ))}
+        {topTags.map((t) => (
+          <Link key={t} to={"/posts?tag=" + encodeURIComponent(t)} className="shrink-0">
+            <Badge variant="outline" size="xs">{t}</Badge>
+          </Link>
+        ))}
+      </nav>
 
       {/* 双栏布局 */}
       <div className="flex flex-col md:flex-row md:gap-10">
@@ -329,7 +354,7 @@ export default function Home() {
             </AsideSection>
 
             {stats.categories.length > 0 && (
-              <AsideSection label="分类">
+              <AsideSection label="分类" className="hidden md:block">
                 <div className="flex flex-wrap gap-1.5">
                   {stats.categories.map((cat) => (
                     <Link key={cat} to={"/posts?cat=" + encodeURIComponent(cat)}>
@@ -343,7 +368,7 @@ export default function Home() {
             )}
 
             {topTags.length > 0 && (
-              <AsideSection label="标签">
+              <AsideSection label="标签" className="hidden md:block">
                 <div className="flex flex-wrap items-center gap-1.5">
                   {topTags.map((t) => (
                     <Link key={t} to={"/posts?tag=" + encodeURIComponent(t)}>

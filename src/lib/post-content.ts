@@ -81,6 +81,25 @@ export async function preloadAllContent(): Promise<void> {
  * 同步取正文；未命中时抛出正在加载的 promise（React Suspense 契约）。
  * 没有任何 chunk 对应这个 slug 时返回 undefined（调用方渲染 404）。
  */
+/** 悬停/聚焦/触摸文章链接时预取正文 chunk，点开时尽量直接命中缓存。 */
+export function preloadPostContent(slug: string): void {
+  if (cache.has(slug) || inflight.has(slug)) return;
+  const load = loaders[loaderKey(slug)];
+  if (!load) return;
+  const pending = load()
+    .then((mod) => {
+      cache.set(slug, mod.default);
+      inflight.delete(slug);
+      return mod.default;
+    })
+    .catch(() => {
+      inflight.delete(slug);
+      // 预取失败不打扰当前页；正式打开时 getPostContentOrSuspend 会重试。
+      return { html: "", toc: [] };
+    });
+  inflight.set(slug, pending);
+}
+
 export function getPostContentOrSuspend(slug: string): PostContent | undefined {
   const hit = cache.get(slug);
   if (hit) return hit;

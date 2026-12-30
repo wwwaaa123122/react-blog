@@ -23,7 +23,7 @@ import { useLocation } from "@/lib/router"
 // 不移动 body，键盘可达性与焦点归还仍按 WAI-ARIA menu 模式实现。
 
 export const menuItemClass =
-  "relative flex w-full cursor-default select-none items-center gap-1.5 rounded-md px-2 py-1.5 text-sm outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground data-[active]:bg-accent data-[active]:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+  "relative flex w-full cursor-default select-none items-center gap-1.5 rounded-none px-2 py-1.5 text-sm outline-hidden transition-colors hover:bg-muted focus:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring data-[active]:bg-accent data-[active]:font-medium data-[active]:text-accent-foreground data-[active]:hover:bg-accent [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
 
 interface MenuProps {
   /** 触发器元素，会被注入 aria-expanded / aria-controls / onClick */

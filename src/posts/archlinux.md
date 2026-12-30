@@ -1,5 +1,5 @@
 ---
-title: archlinux使用体验
+title: archlinux 使用体验
 published: 2026-08-14
 draft: false
 description: 关于我的archlinux的使用体验

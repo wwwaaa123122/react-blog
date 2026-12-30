@@ -1,4 +1,4 @@
-import { Monitor, Moon, Sun } from "lucide-react"
+import { Check, Monitor, Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 
 import { Button } from "@/components/ui/button"
@@ -28,7 +28,8 @@ export default function ThemeToggle() {
         <button
           key={value}
           type="button"
-          role="menuitem"
+          role="menuitemradio"
+          aria-checked={theme === value}
           tabIndex={-1}
           data-active={theme === value ? "" : undefined}
           className={menuItemClass}
@@ -36,6 +37,7 @@ export default function ThemeToggle() {
         >
           <Icon />
           {label}
+          {theme === value && <Check className="ml-auto size-4" aria-hidden="true" />}
         </button>
       ))}
     </Menu>

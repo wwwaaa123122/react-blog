@@ -51,7 +51,7 @@
 .markdown h3 { font-size: 1.2em; }
 .markdown h4 { font-size: 1.05em; }
 .markdown p { margin: 0.9em 0; }
-.markdown a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--primary) 45%, transparent); }
+.markdown a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--primary) 45%, transparent); overflow-wrap: anywhere; word-break: break-word; }
 .markdown a:hover { text-decoration-color: var(--primary); }
 .markdown strong { font-weight: 700; color: var(--foreground); }
 .markdown blockquote {
@@ -69,7 +69,8 @@
 .markdown li::marker { color: var(--primary); }
 /* 嵌套列表不再叠加过深的缩进 */
 .markdown li > ul, .markdown li > ol { margin: 0.3em 0; }
-.markdown img { border-radius: var(--radius); margin: 1.2em auto; }
+.markdown img { border-radius: var(--radius); margin: 1.2em auto; background: var(--muted); border: 1px solid var(--border); height: auto; }
+.dark .markdown img { filter: brightness(0.9); }
 .markdown hr { border: none; border-top: 1px solid var(--border); margin: 2em 0; }
 .markdown table { width: 100%; border-collapse: collapse; margin: 1.2em 0; font-size: 0.95em; display: block; overflow-x: auto; }
 .markdown th, .markdown td { border: 1px solid var(--border); padding: 8px 14px; text-align: left; }
@@ -104,14 +105,14 @@
 }
 
 /* ===== hljs 代码高亮 ===== */
-.markdown .hljs-comment, .markdown .hljs-quote { color: #6a737d; font-style: italic; }
-.markdown .hljs-keyword, .markdown .hljs-selector-tag, .markdown .hljs-subst { color: #d73a49; }
+.markdown .hljs-comment, .markdown .hljs-quote { color: #57606a; font-style: italic; }
+.markdown .hljs-keyword, .markdown .hljs-selector-tag, .markdown .hljs-subst { color: #c92a3a; }
 .markdown .hljs-number, .markdown .hljs-literal, .markdown .hljs-variable, .markdown .hljs-template-variable, .markdown .hljs-tag .hljs-attr { color: #005cc5; }
 .markdown .hljs-string, .markdown .hljs-doctag { color: #032f62; }
 .markdown .hljs-title, .markdown .hljs-section, .markdown .hljs-selector-id { color: #6f42c1; }
-.markdown .hljs-type, .markdown .hljs-class .hljs-title { color: #e36209; }
-.markdown .hljs-attr, .markdown .hljs-attribute, .markdown .hljs-symbol, .markdown .hljs-bullet, .markdown .hljs-built_in, .markdown .hljs-addition { color: #e36209; }
-.markdown .hljs-meta { color: #6a737d; }
+.markdown .hljs-type, .markdown .hljs-class .hljs-title { color: #b44a06; }
+.markdown .hljs-attr, .markdown .hljs-attribute, .markdown .hljs-symbol, .markdown .hljs-bullet, .markdown .hljs-built_in, .markdown .hljs-addition { color: #b44a06; }
+.markdown .hljs-meta { color: #57606a; }
 .markdown .hljs-deletion { color: #b31d28; }
 .markdown .hljs-emphasis { font-style: italic; }
 .markdown .hljs-strong { font-weight: 700; }
@@ -134,7 +135,7 @@
 /* 代码块可能很长，同样跳过屏外计算 */
 .markdown pre {
   content-visibility: auto;
-  contain-intrinsic-size: auto 220px;
+  contain-intrinsic-size: auto 160px;
 }
 
 /* 减少滚动与动画的强制回流：只用于已有的 transform 动画元素 */
@@ -151,3 +152,33 @@
   display: none;
 }
 
+
+/* 短代码块紧凑版（markdown-render 按行数打标） */
+.markdown .code-block--compact pre {
+  padding: 10px 14px;
+  /* 短代码不做屏外跳过：contain-intrinsic-size 的预留高度会把单行块撑高 */
+  content-visibility: visible;
+  contain-intrinsic-size: none;
+}
+.markdown .code-block--compact {
+  margin: 0.9em 0;
+}
+
+/* 横滑筛选行：隐藏系统滚动条，靠右侧渐隐提示还有更多 */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scroll-fade-x {
+  mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent);
+  -webkit-mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent);
+}
+@media (min-width: 768px) {
+  .scroll-fade-x {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+}

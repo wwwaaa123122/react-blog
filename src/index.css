@@ -87,19 +87,19 @@
   --card-foreground: #151922;
   --popover: #ffffff;
   --popover-foreground: #151922;
-  --primary: #2563eb;
+  --primary: #1d4ed8;
   --primary-foreground: #ffffff;
   --secondary: #eef2f7;
   --secondary-foreground: #151922;
   --muted: #eef2f7;
-  --muted-foreground: #5d6673;
+  --muted-foreground: #525b68;
   --accent: hsl(221 83% 53% / 9%);
-  --accent-foreground: #2563eb;
+  --accent-foreground: #1d4ed8;
   --destructive: #dc2626;
   --border: #dde3ec;
   --input: #e2e6ee;
-  --ring: #2563eb;
-  --chart-1: #2563eb;
+  --ring: #1d4ed8;
+  --chart-1: #1d4ed8;
   --chart-2: #06b6d4;
   --chart-3: #f59e0b;
   --chart-4: #8b5cf6;
@@ -108,12 +108,12 @@
   --radius: 0;
   --sidebar: #f1f3f7;
   --sidebar-foreground: #1a1d26;
-  --sidebar-primary: #2563eb;
+  --sidebar-primary: #1d4ed8;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: hsl(221 83% 53% / 10%);
-  --sidebar-accent-foreground: #2563eb;
+  --sidebar-accent-foreground: #1d4ed8;
   --sidebar-border: #e5e7eb;
-  --sidebar-ring: #2563eb;
+  --sidebar-ring: #1d4ed8;
   /* 博客自定义 */
   --primary-soft: hsl(221 83% 53% / 9%);
   --card-nested: #f2f5fa;
@@ -217,7 +217,7 @@
     -webkit-tap-highlight-color: transparent;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-ring/60;
+    @apply outline-2 outline-offset-2 outline-ring;
   }
 
 @media (prefers-reduced-motion: reduce) {
@@ -401,4 +401,17 @@
     opacity: 0;
   }
 }
+}
+
+/* 打字机末尾光标：闪烁一小会儿后淡出，不常驻 */
+.typing-caret-end {
+  opacity: 0;
+  animation: typing-caret-end 2.6s ease-out forwards;
+}
+@keyframes typing-caret-end {
+  0%, 72% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typing-caret-end { display: none; }
 }
