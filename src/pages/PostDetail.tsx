@@ -385,7 +385,7 @@ export default function PostDetail() {
                   href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans"
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="text-primary hover:underline"
+                  className="text-primary underline underline-offset-3"
                 >
                   CC BY-NC-SA 4.0
                 </a>

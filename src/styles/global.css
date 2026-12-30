@@ -105,14 +105,14 @@
 }
 
 /* ===== hljs 代码高亮 ===== */
-.markdown .hljs-comment, .markdown .hljs-quote { color: #6a737d; font-style: italic; }
-.markdown .hljs-keyword, .markdown .hljs-selector-tag, .markdown .hljs-subst { color: #d73a49; }
+.markdown .hljs-comment, .markdown .hljs-quote { color: #57606a; font-style: italic; }
+.markdown .hljs-keyword, .markdown .hljs-selector-tag, .markdown .hljs-subst { color: #c92a3a; }
 .markdown .hljs-number, .markdown .hljs-literal, .markdown .hljs-variable, .markdown .hljs-template-variable, .markdown .hljs-tag .hljs-attr { color: #005cc5; }
 .markdown .hljs-string, .markdown .hljs-doctag { color: #032f62; }
 .markdown .hljs-title, .markdown .hljs-section, .markdown .hljs-selector-id { color: #6f42c1; }
-.markdown .hljs-type, .markdown .hljs-class .hljs-title { color: #e36209; }
-.markdown .hljs-attr, .markdown .hljs-attribute, .markdown .hljs-symbol, .markdown .hljs-bullet, .markdown .hljs-built_in, .markdown .hljs-addition { color: #e36209; }
-.markdown .hljs-meta { color: #6a737d; }
+.markdown .hljs-type, .markdown .hljs-class .hljs-title { color: #b44a06; }
+.markdown .hljs-attr, .markdown .hljs-attribute, .markdown .hljs-symbol, .markdown .hljs-bullet, .markdown .hljs-built_in, .markdown .hljs-addition { color: #b44a06; }
+.markdown .hljs-meta { color: #57606a; }
 .markdown .hljs-deletion { color: #b31d28; }
 .markdown .hljs-emphasis { font-style: italic; }
 .markdown .hljs-strong { font-weight: 700; }

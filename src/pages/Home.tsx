@@ -58,8 +58,11 @@ function PostListItem({ post }: { post: typeof publishedPosts[0] }) {
   // 横版文字封面裁掉近四成（"tunnelbroker warp" 只剩半截）。
   const cover = responsiveImageSrc(post.image, [112, 128], "(min-width: 640px) 128px, 112px");
 
+  // 不用 cv-auto(content-visibility)：contain-intrinsic-size 的 320px 占位
+  // 与实际行高(~97px)差太多，渲染时整列上移造成桌面首页 CLS 0.22；
+  // 首页只有 8 行，直接渲染成本可忽略。
   return (
-    <div className="cv-auto group/row transition-colors duration-150 hover:bg-muted/40">
+    <div className="group/row transition-colors duration-150 hover:bg-muted/40">
       <Item variant="divided" size="default">
         {cover && (
           <ItemMedia className="self-start">
