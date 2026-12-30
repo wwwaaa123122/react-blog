@@ -1,10 +1,10 @@
-var e={"warp-ip-kp":`使用tunnelbroker隧道与warp获取任意地区ip（朝鲜）
+var e={"warp-ip-kp":`使用 tunnelbroker 隧道与 warp 获取任意地区 ip（朝鲜）
 使用tunnel broker ipv6 隧道与cloudflare warp获取任意地区的ip地址
 ## ip属地
 
 在原理上并没有归属地，只是各个数据库为它标记了国家地区，你可以使用[https://ippure.com](https://ippure.com)等检测工具
 
-## tunelbroker
+## tunnelbroker
 
 ### 注册
 
@@ -253,7 +253,7 @@ b站评论区文章ip归属都会显示为朝鲜，主页需要1~3 周才会改�
 
 也是可以愉快地发评论了😋
 
-cloudflare warp tunelbroker ipv6 tunnel`,archlinux:`archlinux使用体验
+cloudflare warp tunnelbroker ipv6 tunnel`,archlinux:`archlinux 使用体验
 关于我的archlinux的使用体验
 # 缘起
 
@@ -531,7 +531,7 @@ python3 kick_notify.py
 # 额外感想
 在制作之初，我是直接问chatgpt如何做，甚至都没用搜索引擎查一下，chatgpt说用webhook并使用fastapi封装，翻了十几分钟文档没咋看明白，直到直接用opencode+免费的mimo说了我要做开播提醒，mimo一开始其实也没多好，甚至想出来轮询每页找到目标，在他自己fetch几遍后直接用了kick的api，不过也算是完美完成了。
 
-python kick qq onebot napcat`,"mc-srv-worker":`mc免端口域名生成器使用与部署教程
+python kick qq onebot napcat`,"mc-srv-worker":`mc 免端口域名生成器使用与部署教程
 基于cloudflare workers的minecraft免端口域名服务，让你的mc服务器玩家无需输入端口号
 # 前言
 玩minecraft的都知道，开服的时候如果用了非默认端口（不是25565），连接的时候就得在域名后面加个冒号再填端口号，比如 \`play.example.com:25566\`，对于不熟悉的人来说还挺麻烦的。
@@ -683,7 +683,7 @@ curl -x post https://你的域名/api/delete \\
 ### 后记
 纯纯不知道写啥了，稍稍水个文章qwq
 
-minecraft cloudflare workers`,"Why-to-Firefly":`关于本站迁移至firefly
+minecraft cloudflare workers`,"Why-to-Firefly":`关于本站迁移至 firefly
 讲述从fuwari迁移至firefly的一些原因
 
 ## 缘起
@@ -731,7 +731,7 @@ firefly 几乎覆盖了我所有的使用需求，不需要再为了一个功能
 
 如果你也在 fuwari 中挣扎于各种自定义，不妨试试 firefly，说不定会打开新世界的大门。
 
-firefly fuwari`,"ssh-by-tunnel":`通过cloudflare tunnel使用ssh
+firefly fuwari`,"ssh-by-tunnel":`通过 cloudflare tunnel 使用 ssh
 通过cloudflare tunnel连接无公网ip的服务
 # 前言
 
@@ -815,7 +815,7 @@ sudo cloudflared service install <你的令牌>
 # 最终体验
 
 打开你的域名，此时应会跳转到cloudflare的验证界面，按照你自己选择的验证方式过后应该就会跳转到输入*user* 的界面，输入你的用户名提交后输入密码，至此就大功告成了。
-cloudflare tunnel ssh`,"how-use-bot":`bot使用文档
+cloudflare tunnel ssh`,"how-use-bot":`bot 使用文档
 星辰旅人bot使用文档
 :::warning
 变量部分均使用{}包裹，多选项用/分隔
@@ -934,7 +934,7 @@ cloudflare tunnel ssh`,"how-use-bot":`bot使用文档
 
 
 
-bot`,"fuwari-rss":`fuwari修复rss图片不显示
+bot`,"fuwari-rss":`fuwari 修复 rss 图片不显示
 修复rss图片链接问题
 # 前言  
 啊大家都知道，fuwari的rss如果你用的是相对路径，那么生成的rss将也是相对路径，但这样就看不了图了啊，所以本章将带你修复它  
@@ -1034,7 +1034,7 @@ pnpm add node-html-parser
 :::warning
 在推送到仓库时，你可能会遇到warning: in the working copy of 'pnpm-lock.yaml', lf will be replaced by crlf the next time git touches it 这是由于空格不同引起的，但并不会影响部署，忽略即可
 :::  
-fuwari rss`,"fuwari-404":`为fuwari增加一个404界面
+fuwari rss`,"fuwari-404":`为 fuwari 增加一个 404 界面
 为fuwari添加一个好看的404界面
 # 本文章分为两部分  
 ### 适配多语言的404界面  
@@ -1259,7 +1259,7 @@ import { siteconfig } from "@/config";
 </layout>
 \`\`\`  
 
-fuwari`,ba2th:`ba周年庆直接9个彩
+fuwari`,ba2th:`ba 周年庆直接 9 个彩
 两个亚子还有礼服日奈
 快哉快哉
 ![亚子](../images/yazi.webp)  
@@ -1268,7 +1268,7 @@ fuwari`,ba2th:`ba周年庆直接9个彩
 ![支付宝](../images/ba-alipay.webp)  
 ![qq](../images/ba-qq.webp)
 
-blue archive`,comment:`fuwari接入评论功能
+blue archive`,comment:`fuwari 接入评论功能
 让你的fuwari接入评论，并让它在文章末显示出
 # giscus
 想要接入评论，肯定需要一个三方平台 [giscus](https://giscus.app/zh-cn)
@@ -1294,7 +1294,7 @@ giscus就是一个非常合适的平台
 \`\`\`
 
 最后本地测试一下，没问题就可以部署到服务器了
-fuwari`,"edgeone-worker":`edgeone加速worker
+fuwari`,"edgeone-worker":`edgeone 加速 worker
 如何使用edgeone加速cf worker
 有人问：主包主包cloudflare worker访问速度太慢了，有没有更强势的访问速度呢？
 
