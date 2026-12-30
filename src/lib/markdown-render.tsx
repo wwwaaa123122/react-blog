@@ -29,6 +29,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import coverSizes from "../data/cover-sizes.json";
 
 // 递归提取 heading 的纯文本：标题里若含 <code>/<strong>/<a> 等行内元素，
 // String(children) 会得到 "[object Object]" 导致锚点 id 与目录 href 失配
@@ -67,16 +68,22 @@ function CodeBlock({
   lang: string;
   highlighted: ReactNode;
 }) {
+  // 短代码（≤2 行）走紧凑版：省掉装饰圆点、压低头部与内边距，
+  // 避免单行命令也占掉一大块纵向空间。
+  const lineCount = headingText(highlighted).replace(/\n$/, "").split("\n").length;
+  const compact = lineCount <= 2;
   return (
-    <div className="code-block my-4 overflow-hidden rounded-lg border border-border">
-      {/* 头部：macOS 装饰圆点 + shadcn Badge（语言）+ Button（复制），固定在外部不随代码滚动 */}
-      <div className="flex items-center justify-between gap-2 bg-muted/60 px-3.5 py-2">
+    <div className={`code-block my-4 overflow-hidden border border-border ${compact ? "code-block--compact" : ""}`}>
+      {/* 头部：语言 Badge + 复制按钮；多行代码保留装饰圆点 */}
+      <div className={`flex items-center justify-between gap-2 bg-muted/60 px-3.5 ${compact ? "py-1" : "py-2"}`}>
         <div className="flex items-center gap-2.5">
-          <div className="flex items-center gap-1.5 opacity-70">
+          {!compact && (
+          <div className="flex items-center gap-1.5 opacity-70" aria-hidden="true">
             <span className="size-2 rounded-full bg-destructive/70" />
             <span className="size-2 rounded-full bg-chart-3/70" />
             <span className="size-2 rounded-full bg-chart-5/70" />
           </div>
+          )}
           <Badge variant="secondary" size="xs-mono">
             {lang || "code"}
           </Badge>
@@ -225,9 +232,20 @@ export default function MarkdownRenderer({ content }: { content: string }) {
         </div>
       );
     },
-    img: ({ src, alt }: any) => (
-      <img src={assetUrl(rewriteImagePaths(src || ""))} alt={alt || ""} loading="lazy" decoding="async" />
-    ),
+    img: ({ src, alt }: any) => {
+      const rewritten = rewriteImagePaths(src || "");
+      const size = (coverSizes as Record<string, { w: number; h: number }>)[rewritten];
+      return (
+        <img
+          src={assetUrl(rewritten)}
+          alt={alt || ""}
+          width={size?.w}
+          height={size?.h}
+          loading="lazy"
+          decoding="async"
+        />
+      );
+    },
     // 文章正文里的 # 标题降级为 h2：页面已有文章标题作为唯一的 h1，
     // 避免文档大纲出现多个同级 h1（对读屏与大纲结构友好）
     h1: ({ children }) => (

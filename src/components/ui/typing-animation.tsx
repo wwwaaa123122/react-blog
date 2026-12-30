@@ -96,12 +96,13 @@ function Caret({
         "pointer-events-none absolute top-0 opacity-0 select-none font-normal text-primary",
         "motion-reduce:hidden",
         side === "left" ? "right-full" : "left-full",
-        persistent ? "motion-safe:animate-typing-char" : "motion-safe:animate-typing-caret"
+        persistent ? "typing-caret-end" : "motion-safe:animate-typing-caret"
       )}
       style={
         {
           animationDelay: `${at}ms`,
-          animationDuration: `${hold}ms`,
+          // persistent 的时长由 .typing-caret-end 决定（闪烁后淡出），不被单字时长覆盖
+          ...(persistent ? {} : { animationDuration: `${hold}ms` }),
         } as React.CSSProperties
       }
     >

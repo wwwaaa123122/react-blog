@@ -92,7 +92,7 @@
   --secondary: #eef2f7;
   --secondary-foreground: #151922;
   --muted: #eef2f7;
-  --muted-foreground: #5d6673;
+  --muted-foreground: #525b68;
   --accent: hsl(221 83% 53% / 9%);
   --accent-foreground: #2563eb;
   --destructive: #dc2626;
@@ -217,7 +217,7 @@
     -webkit-tap-highlight-color: transparent;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-ring/60;
+    @apply outline-2 outline-offset-2 outline-ring;
   }
 
 @media (prefers-reduced-motion: reduce) {
@@ -401,4 +401,17 @@
     opacity: 0;
   }
 }
+}
+
+/* 打字机末尾光标：闪烁一小会儿后淡出，不常驻 */
+.typing-caret-end {
+  opacity: 0;
+  animation: typing-caret-end 2.6s ease-out forwards;
+}
+@keyframes typing-caret-end {
+  0%, 72% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typing-caret-end { display: none; }
 }

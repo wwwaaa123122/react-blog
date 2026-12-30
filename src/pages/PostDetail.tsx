@@ -242,7 +242,7 @@ export default function PostDetail() {
             <div className="mb-8">
               {/* 首屏封面：急切加载并提高优先级（LCP 元素），避免 lazy 延迟 */}
               <img
-                className="aspect-2/1 w-full border border-border bg-secondary object-cover"
+                className="aspect-2/1 w-full border border-border bg-secondary object-cover ring-1 ring-inset ring-border dark:brightness-90"
                 src={cover}
                 srcSet={coverSrcSet}
                 sizes="(min-width: 768px) 720px, 100vw"

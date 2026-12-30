@@ -1,5 +1,5 @@
 ---
-title: 关于本站迁移至Firefly
+title: 关于本站迁移至 Firefly
 published: 2026-05-18
 description: '讲述从fuwari迁移至Firefly的一些原因'
 image: '/images/firefly.webp'

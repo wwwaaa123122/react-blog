@@ -1,5 +1,5 @@
 ---
-title: 为fuwari增加一个404界面
+title: 为 fuwari 增加一个 404 界面
 published: 2025-09-24
 description: '为fuwari添加一个好看的404界面'
 image: '/images/fuwari-404.webp'

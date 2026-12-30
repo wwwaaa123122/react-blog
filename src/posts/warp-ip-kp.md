@@ -1,5 +1,5 @@
 ---
-title: 使用tunnelbroker隧道与warp获取任意地区IP（朝鲜）
+title: 使用 tunnelbroker 隧道与 warp 获取任意地区 IP（朝鲜）
 published: 2026-09-06
 updated: 2026-09-06
 draft: false
@@ -8,7 +8,7 @@ image: /images/tunelbrokerwarp.webp
 tags:
   - cloudflare
   - warp
-  - tunelbroker
+  - tunnelbroker
   - ipv6
   - tunnel
 category: tech
@@ -18,7 +18,7 @@ lang: zh_CN
 
 在原理上并没有归属地，只是各个数据库为它标记了国家地区，你可以使用[https://ippure.com](https://ippure.com)等检测工具
 
-## tunelbroker
+## tunnelbroker
 
 ### 注册
 

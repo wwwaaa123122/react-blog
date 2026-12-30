@@ -1,5 +1,5 @@
 ---
-title: edgeone加速worker
+title: edgeone 加速 worker
 published: 2025-07-29
 description: '如何使用edgeone加速cf worker'
 image: '/images/aluona.webp'

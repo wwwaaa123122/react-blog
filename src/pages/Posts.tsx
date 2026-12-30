@@ -62,7 +62,7 @@ function FilterGroup({
   return (
     <div className="mb-3 flex items-start gap-3">
       <SectionLabel className="w-8 shrink-0 pt-1.5">{label}</SectionLabel>
-      <div className="min-w-0 flex-1 overflow-x-auto pb-1">
+      <div className="scrollbar-none scroll-fade-x min-w-0 flex-1 overflow-x-auto pb-1 pr-10 md:pr-0">
         <ToggleGroup
           type="single"
           variant="outline"

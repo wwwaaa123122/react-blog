@@ -1,5 +1,5 @@
 ---
-title: Bot使用文档
+title: Bot 使用文档
 published: 2025-10-25
 description: '星辰旅人Bot使用文档'
 image: '/images/how-use-bot-cover.webp'
